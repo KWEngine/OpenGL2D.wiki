@@ -16,8 +16,9 @@ public sealed class MainWindow : GameWindow
 
         private static MainWindow S_WINDOW;
         private int _defaultTextureId = -1;
-
-        private Renderer _renderProgram;
+        
+        //You will create this class later:
+        //private Renderer _renderProgram;
 
         // You will need a default texture for every object that has not been assigned one, yet.
         // An OpenGL texture is nothing more than an integer id.
