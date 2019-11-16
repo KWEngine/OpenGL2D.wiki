@@ -142,6 +142,7 @@ This is done by calling the static method 'LookAt'. It means:
 The camera is situated at (0|0|1) and it is looking at the point (0|0|0). The last three parameters tell our engine, that the y-Axis is "up" in our world (0, 1 ,0).
 
 `_viewMatrix = Matrix4.LookAt(0, 0, 1, 0, 0, 0, 0, 1 ,0);`
+
 _See **"What are matrices?"** further down below._
 ### 4. Update/create a view-projection matrix
 This is a matrix that contains two information in one: a) the view matrix and b) the projection matrix:
