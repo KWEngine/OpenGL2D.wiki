@@ -5,9 +5,18 @@ OpenTK also offers game loop mechanics that work quite well.
 # Installation
 1. Create a Visual Studio console app (.NET Framework or .NET Core - I used .NET Framework). Then add the NuGet package of OpenTK to your project.
 2. Create a new class (for example: MainWindow) and let it be a subclass of OpenTK's GameWindow class (you will need to add 'using OpenTK;').
+3. Switch your application from "console" to "windows" afterwards.
 
 # Setup of the main window
 ```csharp
+using System;
+using System.Diagnostics;
+using OpenTK;
+using OpenTK.Graphics;
+using OpenTK.Graphics.OpenGL4;
+using OpenTK.Input;
+using System.Windows.Forms;
+
 public sealed class MainWindow : GameWindow
     {
         private Matrix4 _viewMatrix = new Matrix4();
