@@ -3,6 +3,7 @@ A shader is a gpu-based program that paints each pixel on your screen in a color
 The painting process is divided into two parts:
 1. The vertex shader positions an object according to its matrix
 2. The fragment shader then colorizes the object pixel by pixel.
+The vertex shader comes first and then calls the fragment shader subsequently. The vertex shader may also pass data to the fragment shader.
 
 ## The renderer class
 ```
@@ -94,5 +95,34 @@ private int LoadShader(Stream pFileStream, ShaderType pType, int pProgram)
     GL.CompileShader(address);
     GL.AttachShader(pProgram, address);
     return address;
+}
+```
+
+After setting up the renderer, we only need to have a method called "Draw" that we can call as often as we want.
+We pass the object that we want to be drawn (an instance of our geometry class), the view-projection matrix and the model matrix:
+```
+internal void Draw(GeoQuad quad, Matrix4 viewprojection, Matrix4 model)
+{
+    // Combine model and view-projection matrix to the model-view-projection matrix:
+    Matrix4 modelviewprojection = model * viewprojection;
+    // Send the matrix to the shader (parameter id is 'mUniform_MVP'):
+    GL.UniformMatrix4(mUniform_MVP, false, ref modelviewprojection);
+
+    // Activate the first texture unit (because we only have one texture on this object):
+    GL.ActiveTexture(TextureUnit.Texture0);
+    // Tell OpenGL to use the texture id from our object for this texture unit:
+    GL.BindTexture(TextureTarget.Texture2D, quad.mTextureHandle);
+    // Tell OpenGL to send the texture to the parameter id 
+    // 'mUniform_Texture' to texture unit #0:
+    GL.Uniform1(mUniform_Texture, 0);
+
+    // Bind the VAO of our geometry class. All VBOs will get bound as well.
+    GL.BindVertexArray(GeoQuad.VAO);
+    // Tell OpenGL to actually draw the object (6 vertices):
+    GL.DrawArrays(PrimitiveType.Triangles, 0, 6);
+
+    // Unbind the VAO and texture unit:
+    GL.BindVertexArray(0);
+    GL.BindTexture(TextureTarget.Texture2D, 0);
 }
 ```
