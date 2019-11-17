@@ -37,4 +37,6 @@ void main()
 }
 ```
 
-And that is it. 
+And that is it. The "aNormal" attribute from the vertex shader is being ignored for now. Later, it might be used for lighting calculations.
+
+Congratulation, you made it through this tutorial!
