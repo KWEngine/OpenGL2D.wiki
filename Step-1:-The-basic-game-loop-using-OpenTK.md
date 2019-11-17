@@ -3,7 +3,7 @@ OpenTK is a package that allows us to use OpenGL commands in C#. It is a wrapper
 OpenTK also offers game loop mechanics that work quite well.
 
 # Installation
-1. Create a Visual Studio console app (.NET Framework or .NET Core - I used .NET Framework). Then add the NuGet package of OpenTK to your project.
+1. Create a Visual Studio console app (.NET or .NET Core - I used .NET Framework). Then add the NuGet package of OpenTK to your project.
 2. Create a new class (for example: MainWindow) and let it be a subclass of OpenTK's GameWindow class (you will need to add 'using OpenTK;').
 3. Switch your application from "console" to "windows" afterwards.
 
@@ -160,10 +160,10 @@ We will skip this step and add this functionality later on.
 ## OnLoad method
 The OnLoad() method gets called once at startup. It sets the basic options for drawing objects on the screen.
 ### 1. Initialize shader programs
-See the Initialize shader programs wiki page for this.
+See the [Initialize shader programs](https://github.com/KWEngine/OpenGL2D/wiki/Step-4:-Setting-up-the-shaders-(render-program)) wiki page for this.
 
 ### 2. Initialize basic geometry data
-See the Initialize basic geometry wiki page for this.
+See the [Initialize basic geometry](https://github.com/KWEngine/OpenGL2D/wiki/Step-2:-Setting-up-geometry-data) wiki page for this.
 
 ### 3. Initialize camera (view matrix)
 `_viewMatrix = Matrix4.LookAt(0, 0, 1, 0, 0, 0, 0, 1 ,0);`
