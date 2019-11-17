@@ -12,7 +12,7 @@ See float[] VERTICES (the order in the picture is **not** the same as in the flo
 The UVs array contains the texture coordinates for the two triangles. It tells OpenGL how to span a texture across the two triangles. 
 ## The normals array
 Normals are only needed if you want to implement lighting in your game. It is highly recommended to implement them right at the start.
-**What is a normal?** A normal is a direction arrow that stands upright on a triangle.
+**What is a normal?** A normal is a direction arrow that stands upright on a triangle. Since our triangle's vertices are all on the same level, their normals all point into the same direction: towards the z-axis and thus out of your screen towards you.
 
 ![Normal example](http://www.c-jump.com/bcc/common/Talk3/OpenGL/Wk03_shader_intro/const_images/triangle_normals2.png)
 
@@ -47,5 +47,23 @@ internal class GeoQuad
         0, 0, 1, // normal for vertex #4
         0, 0, 1  // normal for vertex #5
     };
+}
+```
+
+Now that we initialized all arrays, it is time to set the data up so that OpenGL can use it.
+```
+    public static int VAO = -1;
+    private static int VBOVertex = -1;
+    private static int VBONormal = -1;
+    private static int VBOTexture = -1;
+```
+For our quad we need to set up a VAO and several VBOs. A VAO (vertex array object) is a container that collects all VBOs (vertex buffer objects). Technically a VBO is nothing but an array that is set up especially for OpenGL.
+
+```
+// Make sure this 
+private static void InitialiseStatic()
+{
+    VAO = GL.GenVertexArray();
+    GL.BindVertexArray(VAO);
 }
 ```
