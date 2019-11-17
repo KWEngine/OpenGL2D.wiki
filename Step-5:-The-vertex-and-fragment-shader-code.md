@@ -1,6 +1,6 @@
 # Vertex shader code (shader_vertex.glsl)
 ```
-#version 430
+#version 330
 // Inputs:
 in		vec3 aPosition;
 in		vec3 aNormal;
@@ -21,7 +21,7 @@ void main()
 
 # Fragment shader code (shader_fragment.glsl)
 ```
-#version 430
+#version 330
 // Inputs (taken from the vertex shader's outputs:):
 in		vec2 vTexture;
 
