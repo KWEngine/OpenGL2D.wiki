@@ -98,3 +98,7 @@ private static void InitialiseStatic()
     GL.BindBuffer(BufferTarget.ArrayBuffer, 0);
 }
 ```
+
+That's pretty much it for the geometry part. You could add more VBOs for tangents and bitangents - but they are only needed if you want to implement normal mapping. We'll skip this for now.
+
+Next step is to setup the shader programs!
