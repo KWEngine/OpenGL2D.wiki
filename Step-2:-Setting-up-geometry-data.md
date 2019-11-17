@@ -1,6 +1,9 @@
 # What is geometry data?
 Geometry data is needed because OpenGL renders nothing but geometry (triangles, quads, etc.).
 For a 2d engine, we only need quads. So we put two triangles next to each other in order to form a quad.
+
+_If you stay 2d, you will only need a quad class (i.e. Quad.cs). If you want to use 3d geometry, you will end up with a class for each geometry type (sphere, cone, etc)._
+
 ## The vertices array
 Each triangle is made from three vertices. Each vertex has three coordinates (x, y and z, with z always being set to 0).
 You have to list the vertices in a counter-clockwise order - this is important! 
@@ -57,13 +60,41 @@ Now that we initialized all arrays, it is time to set the data up so that OpenGL
     private static int VBONormal = -1;
     private static int VBOTexture = -1;
 ```
-For our quad we need to set up a VAO and several VBOs. A VAO (vertex array object) is a container that collects all VBOs (vertex buffer objects). Technically a VBO is nothing but an array that is set up especially for OpenGL.
+For our quad we need to set up a VAO and several VBOs. A VAO (vertex array object) is a container that links to all related VBOs (vertex buffer objects). Technically a VBO is nothing but an array that is set up especially for OpenGL.
 
 ```
-// Make sure this 
+// Make sure this method gets called only once!
 private static void InitialiseStatic()
 {
+    // Generate a new VAO object in OpenGL (this generates an integer id):
     VAO = GL.GenVertexArray();
+    // Tell OpenGL that all of the following commands are for this VAO:
     GL.BindVertexArray(VAO);
+
+    // Generate a VBO for our vertices array:
+    VBOVertex = GL.GenBuffer();
+    
+    // Tell OpenGL that the following commands are for this new VBO:
+    GL.BindBuffer(BufferTarget.ArrayBuffer, VBOVertex);
+    
+    // Copy the data from the VERTICES[] to the VBO:
+    GL.BufferData(BufferTarget.ArrayBuffer, VERTICES.Length * 4, VERTICES, BufferUsageHint.StaticDraw);
+
+    // Tell OpenGL what kind of data is in the array:
+    // Parameter values mean:
+    // 0 = this is the first VBO in the VAO
+    // 3 = three floats form a vertex (x,y,z = 3)
+    // VertexAttribPointerType.Float = the data is 32bit float
+    // false = the data is not normalized (not that important here)
+    // 0 = stride (how much space is between each information in the array - default: 0)
+    // 0 = offset (where does the data start?)
+    GL.VertexAttribPointer(0, 3, VertexAttribPointerType.Float, false, 0, 0);
+
+    // After transferring the data, we tell OpenGL that the first VBO in the VAO
+    // is always transferred to the graphics card when we draw the VAO data.
+    GL.EnableVertexAttribArray(0);
+
+    // When we're done, we unbind the VBO because we do not want later commands to affect this VBO.
+    GL.BindBuffer(BufferTarget.ArrayBuffer, 0);
 }
 ```
