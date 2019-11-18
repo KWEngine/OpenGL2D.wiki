@@ -83,6 +83,9 @@ public Renderer()
     mUniform_MVP = GL.GetUniformLocation(mProgramId, "uMVP");
     mUniform_Texture = GL.GetUniformLocation(mProgramId, "uTexture"); 
 
+    // If you have only one render program in your application,
+    // you can tell OpenGL to use it right away:
+    GL.UseProgram(mProgramId);
 }
 
 private int LoadShader(Stream pFileStream, ShaderType pType, int pProgram)
@@ -98,7 +101,12 @@ private int LoadShader(Stream pFileStream, ShaderType pType, int pProgram)
 }
 ```
 
-After setting up the renderer, we only need to have a method called "Draw" that we can call as often as we want.
+After setting up the renderer, we need to tell OpenGL to use this render program for draw calls:
+
+`GL.UseProgram(mProgramId);`
+
+This could happen in the main window class' OnLoad() method. Or you could do it right in the constructor method of your renderer. It is up to you where you put it. 
+After everything has been initialized you only need to have a method called "Draw" that you can call as often as you want.
 We pass the object that we want to be drawn (an instance of our geometry class), the view-projection matrix and the model matrix:
 ```
 internal void Draw(GeoQuad quad, Matrix4 viewprojection, Matrix4 model)
