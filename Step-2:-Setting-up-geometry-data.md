@@ -96,6 +96,14 @@ private static void InitialiseStatic()
 
     // When we're done, we unbind the VBO because we do not want later commands to affect this VBO.
     GL.BindBuffer(BufferTarget.ArrayBuffer, 0);
+
+
+    // Here:
+    // Repeat for other VBOs: 
+    // Normals, UVs...
+
+    // After all VBOs are set up: Unbind the VAO!
+    GL.BindVertexArray(0);
 }
 ```
 
