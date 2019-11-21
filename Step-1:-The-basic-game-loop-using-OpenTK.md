@@ -113,6 +113,9 @@ public sealed class MainWindow : GameWindow
 
         protected override void OnResize(EventArgs e)
         {
+            // this will adjust the framebuffer's viewport to fit the new screen size:
+            GL.Viewport(this.ClientRectangle);
+
             // This will update the projection matrix to fit the new screen width and height:
             _projectionMatrix = Matrix4.CreateOrthographicOffCenter(0, Width, Height,0, 0.1f, 100f);
         }
