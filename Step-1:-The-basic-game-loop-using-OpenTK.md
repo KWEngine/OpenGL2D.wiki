@@ -174,7 +174,7 @@ See the [Initialize basic geometry](https://github.com/KWEngine/OpenGL2D/wiki/St
 If you never move the camera this line only needs to be set once in the OnLoad() method.
 
 ### 4. Initialize screen (projection matrix)
-`_projectionMatrix = Matrix4.CreateOrthographicOffCenter(0, Width, Height,0, 0.1f, 1f);`
+`_projectionMatrix = Matrix4.CreateOrthographicOffCenter(0, Width, Height,0, 0.1f, 100f);`
 
 Normally, OpenGL thinks that your screen's sides have the same length (width = height). But since there is almost no screen out there with these dimensions, you'll need to tell OpenGL to compensate by calling the CreateOrthographicOffCenter() method.
 Basically, it needs to be given the screen's boundarys (0 = left, Width = right, Height = bottom, 0 = top) as well as the nearest and farest distance from the camera at which objects will still be drawn. In 2D games, this can be from 0.1f to 1.0f.
