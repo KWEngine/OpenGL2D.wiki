@@ -217,6 +217,20 @@ private void InitFramebufferBloom()
 		_framebufferTextureBloom2 = renderedTextureTemp2;
 	}
 }
+
+private void DownsampleFramebuffer()
+{
+    GL.BindFramebuffer(FramebufferTarget.ReadFramebuffer, _framebufferIdMain);
+    GL.BindFramebuffer(FramebufferTarget.DrawFramebuffer, _framebufferIdMainDownsampled);
+
+    GL.ReadBuffer(ReadBufferMode.ColorAttachment0);
+    GL.DrawBuffer(DrawBufferMode.ColorAttachment0);
+    GL.BlitFramebuffer(0, 0, Width, Height, 0, 0, Width, Height, ClearBufferMask.ColorBufferBit, BlitFramebufferFilter.Linear);
+
+    GL.ReadBuffer(ReadBufferMode.ColorAttachment1);
+    GL.DrawBuffer(DrawBufferMode.ColorAttachment1);
+    GL.BlitFramebuffer(0, 0, Width, Height, 0, 0, Width, Height, ClearBufferMask.ColorBufferBit, BlitFramebufferFilter.Linear);
+}
 ```
 I will not go into any details here because basically you could google each GL command yourself to find out what it does. These commands setup the framebuffers, tell them which textures are attached to them and if they are multisample framebuffers or single sample framebuffers.
 
