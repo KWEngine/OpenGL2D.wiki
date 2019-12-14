@@ -162,22 +162,22 @@ float multiplier = 1.0; // the bigger, the stronger the bloom
 
 void main()
 {
-        // Start with using 40% of the bloom color for the center:
-	vec3 result = texture(uTextureBloom, vTexture).rgb * weight[0];
+    // Start with using 40% of the bloom color for the center:
+    vec3 result = texture(uTextureBloom, vTexture).rgb * weight[0];
     
-        // Blur horizontally
-	if(uHorizontal > 0)
+    // Blur horizontally
+    if(uHorizontal > 0)
     {
         for(int i = 1; i < 11; i++)
         {
             result += texture(uTextureBloom, vTexture + vec2(tex_offset.x * (float(i) * (bloomSizeFactor * float(i))), 0.0)).rgb * (weight[i] * multiplier);
             result += texture(uTextureBloom, vTexture - vec2(tex_offset.x * (float(i) * (bloomSizeFactor * float(i))), 0.0)).rgb * (weight[i] * multiplier);
         }
-		color.x = result.x;
-		color.y = result.y;
-		color.z = result.z;
-		color.w = 1.0;
-	}
+        color.x = result.x;
+        color.y = result.y;
+        color.z = result.z;
+        color.w = 1.0;
+    }
     else // blur vertically
     {
         for(int i = 1; i < 11; i++)
@@ -185,17 +185,17 @@ void main()
             result += texture(uTextureBloom, vTexture + vec2(0.0, tex_offset.y * (float(i) * (bloomSizeFactor * float(i))))).rgb * (weight[i] * multiplier);
             result += texture(uTextureBloom, vTexture - vec2(0.0, tex_offset.y * (float(i) * (bloomSizeFactor * float(i))))).rgb * (weight[i] * multiplier);
         }	
-                // if uMerge equals 1, add the original texture to the blurred texture
-                // because this is the last blur pass:
-		if(uMerge > 0){
-			result += texture(uTextureScene, vTexture).rgb;
-		}
+        // if uMerge equals 1, add the original texture to the blurred texture
+        // because this is the last blur pass:
+        if(uMerge > 0){
+            result += texture(uTextureScene, vTexture).rgb;
+        }
 
-		color.x = result.x;
-		color.y = result.y;
-		color.z = result.z;
-		color.w = 1.0;
-	}
+        color.x = result.x;
+        color.y = result.y;
+        color.z = result.z;
+        color.w = 1.0;
+    }
 }
 ```
 
