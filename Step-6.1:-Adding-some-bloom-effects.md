@@ -18,7 +18,7 @@ So, in order to get the desired effect we need to think a bit outside the box fo
 ## Setting up the framebuffers
 We will set up four framebuffers. 
 1. _framebufferIdMain is the multisample framebuffer with two color attachments (textures): _framebufferTextureMain and _framebufferTextureBloom
-2. _framebufferIdMainDownsampled is used to downsample the multisample framebuffer into the final anti-aliased framebuffer. It also consists of two textures: _framebufferTextureMainDownsampled and _framebufferTextureMainDownsampled 
+2. _framebufferIdMainDownsampled is used to downsample the multisample framebuffer into the final anti-aliased framebuffer. It also consists of two textures: _framebufferTextureMainDownsampled and _framebufferTextureBloomDownsampled 
 3. The last two framebuffer objects are _framebufferIdBloom1 and _framebufferIdBloom2. Each has its own texture applied (_framebufferTextureBloom1 and _framebufferTextureBloom2). We need two bloom buffers because the blur filter is applied at least twice: one pass horizontally and one pass vertically.
 
 Please notice:
@@ -37,7 +37,7 @@ private int _framebufferTextureMainDownsampled = -1;
 private int _framebufferTextureBloom = -1;
 private int _framebufferTextureBloom1 = -1;
 private int _framebufferTextureBloom2 = -1;
-private int _framebufferTextureMainDownsampled = -1;
+private int _framebufferTextureBloomDownsampled = -1;
 
 private void InitializeFramebuffers(int fsaa)
 {
