@@ -177,7 +177,7 @@ If you never move the camera this line only needs to be set once in the OnLoad()
 `_projectionMatrix = Matrix4.CreateOrthographicOffCenter(0, Width, Height,0, 0.1f, 100f);`
 
 Normally, OpenGL thinks that your screen's sides have the same length (width = height). But since there is almost no screen out there with these dimensions, you'll need to tell OpenGL to compensate by calling the CreateOrthographicOffCenter() method.
-Basically, it needs to be given the screen's boundarys (0 = left, Width = right, Height = bottom, 0 = top) as well as the nearest and farest distance from the camera at which objects will still be drawn. In 2D games, this can be from 0.1f to 1.0f.
+Basically, it needs to be given the screen's boundarys (0 = left, Width = right, Height = bottom, 0 = top) as well as the nearest and farest distance from the camera at which objects will still be drawn. In 2D games, this can be from 0.1f to 100.0f. If you set z-Far (last parameter) to 100, your camera will see every object that is <100 units away from it.
 
 ### 5. Call basic GL commands `
 If you use images with transparency (gif or png) you will need to tell OpenGL to take the alpha channel into consideration:
@@ -185,17 +185,18 @@ If you use images with transparency (gif or png) you will need to tell OpenGL to
 GL.Enable(EnableCap.Blend);
 GL.BlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha);
 ```
-In 2D mode, we do not need OpenGL to check whether an object is in front of another object. So we can just disable the depth buffer:
+In 2D mode, we do not need OpenGL to check whether an object is in front of another object. In fact, because every object has the same distance to our camera, there can be excessive flickering ("z fighting") if we do not enable the depth test  because the GPU does not know which object is in front of which.
+So we can just disable the depth buffer. If disabled, the last rendered object will be in front.
 
 `GL.Disable(EnableCap.DepthTest);`
 
 And here we define the color of the screen's background if no object is drawn in front of it.
 ```
 Color4 backColor = new Color4();
-backColor.A = 1.0f;
-backColor.R = (62.0f / 255.0f);
-backColor.G = (27.0f / 255.0f);
-backColor.B = (89.0f / 255.0f);
+backColor.A = 1.0f;             // alpha = 1, completely visible
+backColor.R = (62.0f / 255.0f); // example value
+backColor.G = (27.0f / 255.0f); // example value
+backColor.B = (89.0f / 255.0f); // example value
 GL.ClearColor(backColor);
 ```
 
