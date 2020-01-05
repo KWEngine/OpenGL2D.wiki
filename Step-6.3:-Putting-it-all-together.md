@@ -189,5 +189,6 @@ internal void Draw(GeoQuad quad, ref Matrix4 vp, ref Matrix4 normalMatrix, ref M
 # Done.
 There are several things that could use some optimization, though:
 1. The downsampled framebuffer could be using a much smaller bloom texture (like half the width and half the height of the original screen size). This way, the bloom effect will speed up dramatically and the user might not notice the difference in the final blurred image. Ask me if you want to do that, but you might need to change quite some lines for it.
-2. Right now, the bloom does not care which object is in front of which because it does not store depth information. So, the last object's bloom color in the rendering loop will dominate. The objects' bloom colors will **not** mix. 
+2. Right now, the bloom does not care which object is in front of which because it does not store depth information. So, the last object's bloom color in the rendering loop will dominate. The objects' bloom colors will **not** mix.
+
 Step #1 will increase fps dramatically, finding a way around the problem in step #2 will increase the overall visual quality of your scene.
