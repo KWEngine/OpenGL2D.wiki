@@ -4,7 +4,7 @@ OpenTK also offers game loop mechanics that work quite well.
 
 # Installation
 1. Create a Visual Studio console app (.NET or .NET Core - I used .NET Framework). Then add the NuGet package of OpenTK to your project.
-2. Create a new class (for example: MainWindow) and let it be a subclass of OpenTK's GameWindow class (you will need to add 'using OpenTK;').
+2. Create a new class (for example: MainWindow) and let it be a subclass of OpenTK's GameWindow class (you will need to add 'using OpenTK;' and 'using OpenTK.Graphics.OpenGL4;').
 3. Switch your application from "console" to "windows" afterwards.
 
 # Setup of the main window
