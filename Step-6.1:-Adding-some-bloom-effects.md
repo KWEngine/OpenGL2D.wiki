@@ -232,6 +232,6 @@ private void DownsampleFramebuffer()
     GL.BlitFramebuffer(0, 0, Width, Height, 0, 0, Width, Height, ClearBufferMask.ColorBufferBit, BlitFramebufferFilter.Linear);
 }
 ```
-I will not go into any details here because basically you could google each GL command yourself to find out what it does. These commands setup the framebuffers, tell them which textures are attached to them and if they are multisample framebuffers or single sample framebuffers.
+I will not go into any details here because basically you could google each GL command yourself to find out what it does. These commands setup the framebuffers, tell them which textures are attached to them and whether they are multisample framebuffers or single sample framebuffers.
 
 Right now, your application does not use them, but we will get to that point in the next step.
