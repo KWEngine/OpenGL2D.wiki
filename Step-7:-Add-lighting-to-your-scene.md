@@ -23,7 +23,7 @@ Since the surface (or vertex) normals are already sent to the shader (attribute 
 * Make two new out variables -> **out vec3 vPosition;** and **out vec3 vNormal;**
 
 The uM is the model matrix (the one BEFORE it gets multiplied with the view and/or projection matrix). You need to make sure that your C# renderer class sends it to the shader.
-If you multiply the **aPosition** vec3 with the model matrix, you get its absolute position in the game world. You then pass 
+If you multiply the **aPosition** vec3 with the model matrix, you get its absolute position in the game world. 
 
 The uN is the normal matrix, which is the inverse transpose of the model matrix. You need to update it every time you update the model matrix in C#:
 
