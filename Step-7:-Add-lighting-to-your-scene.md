@@ -44,15 +44,16 @@ vNormal = normalize((uN * vec4(aNormal, 0.0)).xyz); // normalize means: reduce v
 
 **In the fragment shader, do:**
 * add two new inputs: **in vec3 vPosition**, **in vec3 vNormal**
-* add one new uniform: **uniform vec4 light**
+* add one new uniform: **uniform vec3 lightPos**
+* add another uniform: **uniform vec4 lightColor;**
 * add another uniform: **uniform vec4 ambientLight**
 
-Be sure to pass two Vector4 C# objects to your fragment shader. The "light" Vector4 is red, green, blue, intensity (all from 0 to 1) and the "ambientLight" Vector4 is your ambient light color and intensity (this is for those parts of your scene where the light source is too far away to affect it - without it, everything not lit by your light will be pitch black).
+Be sure to pass one Vector3 and two Vector4 C# objects to your fragment shader. The "lightColor" Vector4 is red, green, blue, intensity (all from 0 to 1) and the "ambientLight" Vector4 is your ambient light color and intensity (this is for those parts of your scene where the light source is too far away to affect it - without it, everything not lit by your light will be pitch black).
 
 **In the fragment shader's main(), do:**
 
 ```
-vec3 pixelToLight = light - vPosition; // this gets us a vector that points from the pixel to the light
+vec3 pixelToLight = lightPos - vPosition; // this gets us a vector that points from the pixel to the light
 float distanceSquared = dot(pixelToLight, pixelToLight); // multiplying the vector by itself gives us its length²
 pixelToLight = normalize(pixelToLight);
 
@@ -66,7 +67,7 @@ pixelToLight = normalize(pixelToLight);
 float lightIntensity = max(dot(pixelToLight, vNormal), 0.0) * 100.0 / distanceSquared; 
 
 // use the ambient light and add the calculated light source intensity for that pixel:
-vec3 finalIllumination = ambientLight.rgb * ambientLight.w + lightIntensity * light.w * light.rgb;
+vec3 finalIllumination = ambientLight.rgb * ambientLight.w + lightIntensity * lightColor.w * lightColor.rgb;
 
 // assuming that color already has the texture information stored:
 color = color * vec4(finalIllumination, 1.0);
