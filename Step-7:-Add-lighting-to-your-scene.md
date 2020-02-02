@@ -15,7 +15,7 @@ Every surface (like a rectangle quad) has vertices and for every vertex there is
 ### How to get vector l (pixel to light)?
 Since the surface (or vertex) normals are already sent to the shader (attribute "aNormal" in the vertex shader), we need to create a vector L that points from the current pixel to the light.
 
-**First**, we need to calculate where the current pixel is in world space. We already multiply the aPosition vec3 with the model-view-projection matrix, but with this we only get where the pixel is according to the camera. But we need to get the pixel's _absolute position in the game world_, **not **in relation to the camera.
+**First**, we need to calculate where the current pixel is in world space. We already multiply the aPosition vec3 with the model-view-projection matrix, but with this we only get where the pixel is according to the camera. But we need to get the pixel's _absolute position in the game world_, **not** in relation to the camera.
 
 
 **In the vertex shader:**
@@ -74,6 +74,7 @@ color = color * vec4(finalIllumination, 1.0);
 ``` 
 
 Et voilà, you got yourself a working light source. If you need more light sources, pass an array of the lights' positions and colors to your shader and loop over all lights.
+Please note that your light should be **above** the other elements. A good idea would be something like (64|64|5). The z location needs to be >0!
 
 ## Additional information: the dot product dot():
 ![dot product](https://www.kwengine.de/img/tutorial_github_lighting_dotProduct.png)
