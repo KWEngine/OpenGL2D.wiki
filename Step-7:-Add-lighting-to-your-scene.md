@@ -5,7 +5,9 @@ For calculating light you need two vectors:
 1. the surface normal vector (N in the picture)
 2. the vector (L in the picture) that points from that surface to the light source 
 
-The angle between these two vectors and the distance from the current pixel to the light give us the final illumination value we need. 
+The angle between these two vectors and the distance from the current pixel to the light give us the final illumination value we need:
+* the wider the angle, the darker the pixel and
+* the greater the distance to the light, the darker the pixel.
 
 ## How to get the surface normal vector?
 Every surface (like a rectangle quad) has vertices and for every vertex there is a normal vector stored in a separate VBO (you already set this up before). If you have a rectangle like the one in the picture down below, each of its vertices also has a normal vector pointing "upwards": away from the surface (vector n in the picture was put in the middle of the rectangle to better show what is going on here). 
