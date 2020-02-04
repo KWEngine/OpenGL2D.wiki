@@ -78,7 +78,26 @@ color = color * vec4(finalIllumination, 1.0);
 Et voilà, you got yourself a working light source. If you need more light sources, pass an array of the lights' positions and colors to your shader and loop over all lights.
 Please note that your light should be **above** the other elements. A good idea would be something like (64|64|5). The z location needs to be >0!
 
-## Additional information: the dot product dot():
+## What about directional lights?
+
+The code above implements a **point light**, a light that shines in every direction. If you want to have a directional light, you need to pass another normalized vec3 to your fragment shader that describes the direction of the light:
+
+Example:
+
+``vec3 hardcodedDirection = vec3(0,707, 0, -0,707); // new!``
+
+In the above example, you would describe a light that shines (from wherever you put it) to its right (x = 0,707) and away from your camera (z = -0,707). The image below does not show this exact example because the light shines to the left, but you can get the idea.
+
+![directional light](https://www.kwengine.de/img/tutorial_github_lighting3.png)
+
+The wider the angle between the direction vector **d** and the vector **lInverse** (that points from the light to the surface) gets, the darker your light source becomes at that angle.
+``float dotProductForDirection = max(dot(hardcodedDirection, -1.0 * pixelToLight), 0.0);``
+_Please note that the dot product is calculated between the direction vector and the INVERSE of the vector that points from the pixel to the light source._
+
+Afterwards, you just need to multiply your **finalIllumination** vector by **dotProductForDirection**.
+
+
+## Additional information: the dot() function for the vector dot product:
 ![dot product](https://www.kwengine.de/img/tutorial_github_lighting_dotProduct.png)
 
 You can multiply vectors in multiple ways:
