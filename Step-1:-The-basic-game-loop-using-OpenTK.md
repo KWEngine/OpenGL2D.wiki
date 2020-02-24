@@ -185,8 +185,8 @@ If you use images with transparency (gif or png) you will need to tell OpenGL to
 GL.Enable(EnableCap.Blend);
 GL.BlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha);
 ```
-In 2D mode, we do not need OpenGL to check whether an object is in front of another object. In fact, because every object has the same distance to our camera, there can be excessive flickering ("z fighting") if we do not enable the depth test  because the GPU does not know which object is in front of which.
-So we can just disable the depth buffer. If disabled, the last rendered object will be in front.
+In 2D mode, we do not need OpenGL to check whether an object is in front of another object. In fact, because every object has the same distance to our camera, there can be excessive flickering ("z fighting") if we _do_ enable the depth test because the GPU does not know which object is in front of which if the distance is the same for every object.
+So, eventually we simply disable the depth buffer. If disabled, the last rendered object will always be in front.
 
 `GL.Disable(EnableCap.DepthTest);`
 
