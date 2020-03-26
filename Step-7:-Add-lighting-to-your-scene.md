@@ -84,7 +84,7 @@ The code above implements a **point light**, a light that shines in every direct
 
 Example:
 
-``vec3 hardcodedDirection = vec3(0,707, 0, -0,707); // new!``
+``vec3 hardcodedDirection = vec3(0.707, 0, -0.707); // new!``
 
 In the above example, you would describe a light that shines (from wherever you put it) to its right (x = 0,707) and away from your camera (z = -0,707). The image below does not show this exact example because the light shines to the left, but you can get the idea.
 
